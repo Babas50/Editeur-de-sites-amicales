@@ -1,0 +1,6 @@
+node_modules/
+*.zip
+# Données d’une amicale : jamais dans ce dépôt
+site/
+sauvegardes/
+configuration.json

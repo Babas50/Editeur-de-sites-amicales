@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-gabarit="{nom}">Amicale des locataires</title>
+  <meta name="description" content="Site de l'amicale des locataires – association régie par la loi de 1901 : affiches, gazette et archives." data-gabarit-content="{nom} – association régie par la loi de 1901 : affiches, gazette et archives.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@500;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=28">
+</head>
+<body>
+  <a class="skip" href="#a-la-une">Aller au contenu</a>
+
+  <header id="haut" class="site-header site-header-compact">
+    <div class="header-sky" aria-hidden="true"><span class="sun"></span></div>
+    <div class="wrap">
+      <h1 class="logo-card">
+        <img src="assets/logo.png?v=1" alt="Amicale des locataires" data-gabarit-alt="{nom}" width="1600" height="407">
+      </h1>
+      <button class="btn btn-contact header-contact" id="contact-nav" type="button">Nous contacter</button>
+    </div>
+  </header>
+
+  <div id="bandeau" class="bandeau" hidden></div>
+
+  <main>
+
+    <section id="accueil" class="intro wrap" aria-labelledby="intro-titre">
+      <div class="intro-tete">
+        <h2 id="intro-titre">Bienvenue sur le site de l'amicale</h2>
+        <p class="intro-sub" id="intro-sous-titre"></p>
+      </div>
+      <div class="intro-grid">
+        <div class="intro-card">
+          <div id="intro-texte" class="intro-texte"></div>
+        </div>
+        <aside class="intro-aside" aria-label="Accès rapides">
+          <div class="aside-card aside-gazette" id="intro-gazette" hidden></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="important" class="section wrap important" aria-labelledby="important-titre" hidden>
+      <div class="section-head">
+        <h2 id="important-titre" class="pill pill-important">Information importante</h2>
+      </div>
+      <div id="important-liste" class="liste-affiches"></div>
+    </section>
+
+    <section id="a-la-une" class="section wrap" aria-labelledby="t-une">
+      <div class="section-head">
+        <h2 id="t-une" class="pill pill-green">À la une</h2>
+        <p class="section-note">Les dernières informations de l'amicale</p>
+      </div>
+      <div id="affiches" class="liste-affiches"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <p class="footer-name" data-gabarit="{nom}">Amicale des locataires</p>
+        <p data-gabarit="{adresse} · Association régie par la loi de 1901">Association régie par la loi de 1901</p>
+        <p class="footer-mail">E-mail : <span class="email-texte" data-gabarit="{email}"></span></p>
+        <p class="footer-small" id="pied-texte"></p>
+        <p class="footer-liens"><a href="mentions-legales.html">Mentions légales</a></p>
+      </div>
+      <div class="footer-boutons">
+        <button class="btn btn-contact" id="contact-footer" type="button">Nous contacter</button>
+        <a class="btn btn-archives" href="archives.html">Accès aux archives</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="viewer" class="viewer" aria-label="Lecteur de document">
+    <div class="viewer-barre">
+      <nav class="viewer-nav" aria-label="Navigation du site">
+        <a class="viewer-btn viewer-accueil" href="#haut">&larr; Accueil</a>
+      </nav>
+      <p class="viewer-titre" id="viewer-titre"></p>
+      <span class="viewer-compteur" id="viewer-compteur" aria-live="polite"></span>
+      <button class="viewer-btn" id="viewer-zoom" type="button" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M10 4a6 6 0 0 1 4.8 9.6l4.8 4.8-1.4 1.4-4.8-4.8A6 6 0 1 1 10 4Zm0 2a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm-1 1.5h2V9h1.5v2H11v1.5H9V11H7.5V9H9V7.5Z"/></svg>
+        <span class="viewer-long">Zoom</span>
+      </button>
+      <select class="viewer-btn viewer-niveau" id="viewer-niveau" aria-label="Niveau de zoom">
+        <option value="0">Ajusté</option>
+        <option value="100">100 %</option>
+        <option value="125">125 %</option>
+        <option value="150">150 %</option>
+        <option value="200">200 %</option>
+        <option value="250">250 %</option>
+        <option value="300">300 %</option>
+        <option value="400">400 %</option>
+      </select>
+      <a class="viewer-btn" id="viewer-pdf" href="#" download hidden aria-label="Télécharger le PDF"><span class="viewer-long">Télécharger (</span>PDF<span class="viewer-long">)</span></a>
+      <button class="viewer-btn viewer-fermer" id="viewer-fermer" type="button" aria-label="Fermer le lecteur">&times;</button>
+    </div>
+    <div class="viewer-scene">
+      <button class="car-fleche car-prec viewer-fleche" id="viewer-prec" type="button" aria-label="Page précédente">&#8249;</button>
+      <div class="viewer-defile" id="viewer-defile"><img id="viewer-img" alt="" decoding="async"></div>
+      <button class="car-fleche car-suiv viewer-fleche" id="viewer-suiv" type="button" aria-label="Page suivante">&#8250;</button>
+    </div>
+    <div class="viewer-vignettes" id="viewer-vignettes" aria-label="Pages du document" hidden></div>
+  </dialog>
+
+  <dialog id="contact-fenetre" class="contact-fenetre" aria-labelledby="contact-titre">
+    <button class="fermer" type="button" aria-label="Fermer">×</button>
+    <h2 id="contact-titre">Nous contacter</h2>
+    <p>Écrivez à l'amicale à cette adresse&nbsp;:</p>
+    <div class="email-boite">
+      <input id="contact-email" class="email-champ" type="text" readonly value="" data-gabarit-value="{email}" aria-label="Adresse e-mail de l'amicale">
+      <button id="contact-copier" class="btn btn-primary" type="button">Copier</button>
+    </div>
+    <p id="contact-copie-ok" class="copie-ok" role="status" aria-live="polite"></p>
+    <a id="contact-ecrire" class="btn btn-contact" href="mailto:" data-gabarit-href="mailto:{email}">Écrire un e-mail</a>
+    <p class="contact-aide">Le bouton « Écrire un e-mail » ouvre votre messagerie. Si rien ne se passe, copiez l'adresse et collez-la dans votre messagerie habituelle (Gmail, Outlook…).</p>
+  </dialog>
+
+  <script src="data/content.js?v=1"></script>
+  <script src="commun.js?v=9"></script>
+  <script src="visionneuse.js?v=11"></script>
+  <script src="contact.js?v=11"></script>
+  <script src="app.js?v=13"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-gabarit="Mentions légales – {nom}">Mentions légales – Amicale des locataires</title>
+  <meta name="description" content="Mentions légales du site de l'amicale des locataires." data-gabarit-content="Mentions légales – {nom}.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@500;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=28">
+</head>
+<body>
+  <header class="site-header site-header-compact">
+    <div class="header-sky" aria-hidden="true"><span class="sun"></span></div>
+    <div class="wrap">
+      <a class="logo-card logo-lien" href="index.html" aria-label="Retour à l'accueil du site">
+        <img src="assets/logo.png?v=1" alt="Amicale des locataires" data-gabarit-alt="{nom}" width="1600" height="407">
+      </a>
+    </div>
+  </header>
+
+  <main class="wrap legal">
+    <div class="legal-tete">
+      <h1 class="pill pill-navy">Mentions légales</h1>
+      <a class="btn btn-contact" href="index.html">&larr; Accueil</a>
+    </div>
+    <p class="legal-maj" id="legal-maj" hidden></p>
+    <div id="legal-contenu"></div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <p class="footer-name" data-gabarit="{nom}">Amicale des locataires</p>
+        <p data-gabarit="{adresse}"></p>
+        <p class="footer-small">Association régie par la loi de 1901</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data/content.js?v=1"></script>
+  <script src="mentions.js?v=9"></script>
+</body>
+</html>

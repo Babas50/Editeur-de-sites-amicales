@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' https://api.github.com; worker-src 'self' blob:; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#0b3d6e">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <title>Éditeur de sites d'amicales de locataires</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header id="topbar">
+    <img class="brand" src="icons/icon-192.png" alt="">
+    <div class="tb-titre">
+      <span class="tb-appli">Éditeur de sites d'amicales</span>
+      <span id="siteNom" class="tb-site"></span>
+    </div>
+    <div class="tb-spacer"></div>
+    <span id="saveState" class="save-state"></span>
+    <button id="btnApercu" title="Voir le site tel qu'il sera publié">Aperçu du site</button>
+    <button id="btnPublier" class="primary green" title="Mettre en ligne la version actuelle du site">Publier sur GitHub</button>
+    <div class="menu-wrap">
+      <button id="btnMenu" title="Autres actions">☰ Plus</button>
+      <div id="menu" class="menu hidden">
+        <button data-act="publication">Connexion GitHub et sauvegardes</button>
+        <hr>
+        <button data-act="sauver">Sauvegarder maintenant</button>
+        <button data-act="exporter">Exporter une copie du site (.zip)…</button>
+        <button data-act="importer">Importer une sauvegarde (.zip)…</button>
+        <button data-act="restaurer">Restaurer une sauvegarde…</button>
+        <hr>
+        <button data-act="dossier">Choisir le dossier des données…</button>
+      </div>
+    </div>
+  </header>
+
+  <aside id="nav"></aside>
+  <main id="contenu"></main>
+
+  <div id="toasts"></div>
+
+  <script src="vendor/jszip.min.js"></script>
+  <script src="vendor/pdf.min.js"></script>
+  <script src="web-api.js"></script>
+  <script src="github.js"></script>
+  <script src="app.js"></script>
+  <script src="register-sw.js"></script>
+</body>
+</html>
